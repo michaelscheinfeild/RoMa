@@ -5,13 +5,15 @@ from .roma_models import roma_model, tiny_roma_v1_model
 
 weight_urls = {
     "romatch": {
-        "outdoor": "https://github.com/Parskatt/storage/releases/download/roma/roma_outdoor.pth",
+        "outdoorOld": "https://github.com/Parskatt/storage/releases/download/roma/roma_outdoor.pth",
+        "outdoor": "C:\\Users\\micha\\.cache\\torch\\hub\\checkpoints\\matchanything_roma.ckpt",
         "indoor": "https://github.com/Parskatt/storage/releases/download/roma/roma_indoor.pth",
     },
     "tiny_roma_v1": {
         "outdoor": "https://github.com/Parskatt/storage/releases/download/roma/tiny_roma_v1_outdoor.pth",
     },
     "dinov2": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitl14/dinov2_vitl14_pretrain.pth",  # hopefully this doesnt change :D
+    "dinov2Local":     "C:\\Users\\micha\\.cache\\torch\\hub\\checkpoints\\dinov2_vitl14_pretrain.pth"
 }
 
 

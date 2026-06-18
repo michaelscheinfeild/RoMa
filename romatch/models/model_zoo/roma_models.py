@@ -29,6 +29,35 @@ def tiny_roma_v1_model(
     return model
 
 
+def remove_unnecessary_prefix_from_weights(weights, prefix_to_remove="matcher.model."):
+    """
+    Remove unnecessary prefix from state_dict keys.
+    
+    Args:
+        weights (dict): Dictionary containing the state_dict, typically weights['state_dict']
+        prefix_to_remove (str): The prefix to remove from all keys
+        
+    Returns:
+        dict: Cleaned state_dict with prefix removed
+    """
+    if isinstance(weights, dict) and 'state_dict' in weights:
+        state_dict = weights['state_dict']
+    else:
+        state_dict = weights
+        
+    cleaned_state_dict = {}
+    
+    for key, value in state_dict.items():
+        if key.startswith(prefix_to_remove):
+            # Remove the prefix
+            new_key = key[len(prefix_to_remove):]
+            cleaned_state_dict[new_key] = value
+        else:
+            # Keep the key as is
+            cleaned_state_dict[key] = value
+    
+    return cleaned_state_dict
+
 def roma_model(
     resolution,
     upsample_preds,
@@ -201,5 +230,10 @@ def roma_model(
         sample_thresh=sample_thresh,
         **kwargs,
     ).to(device)
-    matcher.load_state_dict(weights)
+    
+    if weights is not None:
+        # Clean the weights by removing unnecessary prefix
+        cleaned_weights = remove_unnecessary_prefix_from_weights(weights, "matcher.model.")
+        matcher.load_state_dict(cleaned_weights)
+    
     return matcher
